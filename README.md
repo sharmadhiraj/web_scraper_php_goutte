@@ -11,8 +11,8 @@ Scrapes product data from [Automation Exercise](https://www.automationexercise.c
     <td><b>Scraped Output</b></td>
   </tr>
   <tr>
-    <td><img src="screenshots/webpage.png" width="100%"></td>
-    <td><img src="screenshots/api.png" width="100%"></td>
+    <td><img src="screenshots/webpage.png" width="100%" alt="Webpage"></td>
+    <td><img src="screenshots/api.png" width="100%" alt="API Response"></td>
   </tr>
 </table>
 
