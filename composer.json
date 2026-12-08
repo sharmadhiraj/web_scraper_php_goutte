@@ -1,6 +1,26 @@
 {
+  "name": "sharmadhiraj/web-scraper-php-goutte",
+  "description": "Small PHP web scraping example using Symfony BrowserKit and DomCrawler",
+  "type": "project",
+  "license": "MIT",
   "require": {
-    "fabpot/goutte": "^4.0.3",
-    "ext-json": "*"
+    "php": ">=8.2",
+    "ext-json": "*",
+    "symfony/browser-kit": "^7.0",
+    "symfony/css-selector": "^7.0",
+    "symfony/dom-crawler": "^7.0",
+    "symfony/http-client": "^7.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.0"
+  },
+  "autoload": {
+    "psr-4": { "Scraper\\": "src/" }
+  },
+  "autoload-dev": {
+    "psr-4": { "Scraper\\Tests\\": "tests/" }
+  },
+  "scripts": {
+    "test": "phpunit"
   }
 }

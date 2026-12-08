@@ -1,24 +1,17 @@
 <?php
 
-use Symfony\Component\BrowserKit\HttpBrowser;
+declare(strict_types=1);
 
-require 'vendor/autoload.php';
+use Scraper\ProductScraper;
 
-header('Content-Type: application/json');
+require __DIR__ . "/vendor/autoload.php";
 
-$url = "https://www.automationexercise.com";
-$client = new HttpBrowser();
-$crawler = $client->request('GET', $url);
+header("Content-Type: application/json");
 
-$products = $crawler->filter("div.features_items>div.col-sm-4")
-    ->each(function ($node) use ($url) {
-        return array(
-            "id" => (int)$node->filter("div.productinfo>a")->attr("data-product-id"),
-            "name" => $node->filter("div.productinfo>p")->text(),
-            "image" => "$url{$node->filter("div.productinfo>img")->attr("src")}",
-            "price" => (int)str_replace("Rs. ", "", $node->filter("div.productinfo>h2")->text()),
-            "link" => "$url{$node->filter('li > a')->attr('href')}",
-        );
-    });
-
-print_r(json_encode($products));
+try {
+    $products = array_map(fn($product) => $product->toArray(), (new ProductScraper())->fetch());
+    echo json_encode($products, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+} catch (Throwable $error) {
+    http_response_code(502);
+    echo json_encode(["error" => $error->getMessage()]);
+}
