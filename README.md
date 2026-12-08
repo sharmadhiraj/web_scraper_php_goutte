@@ -1,7 +1,10 @@
-# PHP Web Scraper with Goutte
+# PHP Web Scraper (Symfony BrowserKit)
 
-A basic web scraping example using [Goutte](https://github.com/FriendsOfPHP/Goutte).  
-Scrapes product data from [Automation Exercise](https://www.automationexercise.com/).
+[![CI](https://github.com/sharmadhiraj/web_scraper_php_goutte/actions/workflows/ci.yml/badge.svg)](https://github.com/sharmadhiraj/web_scraper_php_goutte/actions/workflows/ci.yml)
+
+A small PHP 8 web scraping example. It scrapes product data from [Automation Exercise](https://www.automationexercise.com/)
+using Symfony BrowserKit and DomCrawler, the components behind [Goutte](https://github.com/FriendsOfPHP/Goutte), which
+is now archived.
 
 ### Example
 
@@ -18,10 +21,37 @@ Scrapes product data from [Automation Exercise](https://www.automationexercise.c
 
 ### Setup
 
-1. Clone the repo
-2. Run `composer install`
-3. Start a PHP/web server in the project root
-4. Visit `index.php` in your browser
+Requires PHP 8.2 or newer and Composer.
+
+```bash
+git clone https://github.com/sharmadhiraj/web_scraper_php_goutte.git
+cd web_scraper_php_goutte
+composer install
+```
+
+### Usage
+
+```bash
+php bin/scrape        # JSON
+php bin/scrape csv    # CSV
+php -S localhost:8000 # then open http://localhost:8000/index.php
+```
+
+Each product has `id`, `name`, `image`, `price` and `link`.
+
+### Tests
+
+```bash
+composer test
+```
+
+Parsing is tested offline against a saved HTML fixture.
+
+### Migrating from Goutte
+
+`fabpot/goutte` is archived. `Goutte\Client` is a thin wrapper over
+`Symfony\Component\BrowserKit\HttpBrowser`, so replace it with `HttpBrowser` and require `symfony/browser-kit`,
+`symfony/http-client`, `symfony/dom-crawler` and `symfony/css-selector`.
 
 <hr/>
 

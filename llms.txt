@@ -1,0 +1,14 @@
+# PHP Web Scraper (Symfony BrowserKit)
+
+> Small PHP 8 example that scrapes product data (id, name, image, price, link) from automationexercise.com and outputs JSON or CSV. Successor to Goutte-based scrapers, using Symfony BrowserKit and DomCrawler directly.
+
+## When to use
+
+Use it when you need a minimal, current PHP example of CSS-selector scraping after Goutte's archival, or a template for a small scraper with offline tests.
+Not for large-scale crawling, JavaScript-rendered pages or scraping sites that forbid it.
+
+## Links
+
+- [README](https://github.com/sharmadhiraj/web_scraper_php_goutte#readme): setup, usage and output example
+- [ProductScraper](https://github.com/sharmadhiraj/web_scraper_php_goutte/blob/master/src/ProductScraper.php): fetching and CSS-selector parsing
+- [Tests](https://github.com/sharmadhiraj/web_scraper_php_goutte/blob/master/tests/ProductScraperTest.php): offline tests on an HTML fixture
